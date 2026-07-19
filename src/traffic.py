@@ -1,5 +1,6 @@
 import pygame
-
+import random
+from settings import GAME_SPEED
 class TrafficCar:
 
     def __init__(self, x, y):
@@ -8,10 +9,9 @@ class TrafficCar:
 
         self.x = x
         self.y = y
-
+        self.speed = random.randint(1,3)
         self.color = (0, 0, 255)
 
-        self.speed = 1
 
     def draw(self, screen):
         pygame.draw.rect(
