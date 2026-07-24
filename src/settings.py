@@ -1,1 +1,1 @@
-GAME_SPEED = 8
+GAME_SPEED = 3

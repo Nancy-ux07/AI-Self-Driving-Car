@@ -10,7 +10,7 @@ class Road:
         self.color = (80, 80, 80)
         self.lanes = 3
         self.line_offset=0
-        self.speed=GAME_SPEED
+        self.speed= 2
     def update(self):
 
         self.line_offset += self.speed

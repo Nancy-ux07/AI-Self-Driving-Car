@@ -11,22 +11,29 @@ class TrafficManager:
         self.spawn_delay = 120
 
         self.cars = [
-            TrafficCar(280, 0),
-            TrafficCar(380, -200),
-            TrafficCar(480, -400)
+            TrafficCar(280, -300),
+            TrafficCar(380, -600),
+            TrafficCar(480, -900)
         ]
 
     def move(self):
 
-        # Move all traffic cars
+        # Move all traffic cars (ONLY ONCE)
         for car in self.cars:
-            car.move()
+            car.move(self)
 
-        # Increase timer
+        # Remove cars that leave the screen
+        self.cars = [
+            car for car in self.cars
+            if car.y < 700
+        ]
+
+        # Spawn timer
         self.spawn_timer += 1
 
-        # Time to spawn a new car?
         if self.spawn_timer >= self.spawn_delay:
+
+            self.spawn_timer = 0
 
             lane = random.choice(self.lanes)
 
@@ -35,18 +42,24 @@ class TrafficManager:
                     TrafficCar(lane, -100)
                 )
 
-            self.spawn_timer = 0
-            self.cars = [
-                car for car in self.cars
-                if car.y < 700
-            ]
-
     def lane_is_free(self, lane):
 
         for car in self.cars:
 
-            if car.x == lane and car.y < 150:
+            # Check the lane the car is moving toward
+            if car.target_lane == lane and car.y < 150:
                 return False
+
+        return True
+
+    def lane_change_is_safe(self, lane, y):
+
+        for car in self.cars:
+
+            if car.target_lane == lane:
+
+                if abs(car.y - y) < 120:
+                    return False
 
         return True
 
@@ -56,5 +69,4 @@ class TrafficManager:
             car.draw(screen)
 
     def get_cars(self):
-
         return self.cars
